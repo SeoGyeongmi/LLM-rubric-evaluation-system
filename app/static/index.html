@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280">
+  <title>Lecture Material Review</title>
+  <link rel="stylesheet" href="/static/css/apple.css">
+</head>
+<body>
+
+  <nav class="global-nav">
+    <div class="global-nav-inner">
+      <a class="nav-brand" href="/">Lecture Material Review</a>
+      <ul class="nav-links">
+        <li><a href="#upload-section">업로드</a></li>
+        <li><a href="#results-section">결과</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero-tile">
+    <h1>Review your lecture materials.</h1>
+    <p>Automatically scores them against 17 quality criteria.</p>
+  </header>
+
+  <main class="main-section">
+    <div class="main-inner">
+
+      <section class="card" id="upload-section">
+        <h2 class="card-title">Upload Files</h2>
+
+        <form id="eval-form" onsubmit="return false;">
+          <div class="field">
+            <label class="field-label" for="lecture-name">Lecture Title</label>
+            <input type="text" id="lecture-name" class="text-input" placeholder="e.g. Transport Layer">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="learner-level">Learner Level</label>
+            <p class="field-hint">난이도·예시·스캐폴딩을 이 수준 기준으로 평가합니다.</p>
+            <select id="learner-level" class="text-input select-input">
+              <option value="beginner">초급 (고등·입문)</option>
+              <option value="intermediate" selected>중급 (학부 중급)</option>
+              <option value="advanced">고급 (학부 심화·대학원 입문)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Original Material</label>
+            <p class="field-hint">Upload a reference source if you have one. You can still evaluate without it.</p>
+            <div id="original-drop" class="file-drop">PDF · MD · MDX</div>
+            <input type="file" id="original-files" multiple accept=".pdf,.md,.mdx" class="hidden">
+            <ul id="original-list" class="file-list"></ul>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Lecture Material</label>
+            <p class="field-hint">Upload the files you want to evaluate.</p>
+            <div id="lecture-drop" class="file-drop">PDF · MD · MDX</div>
+            <input type="file" id="lecture-files" multiple accept=".pdf,.md,.mdx" class="hidden">
+            <ul id="lecture-list" class="file-list"></ul>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="evaluate-btn" class="btn-primary">Start Evaluation</button>
+          </div>
+        </form>
+
+        <div id="progress-panel" class="progress-wrap">
+          <p class="progress-text" id="progress-message">Preparing...</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card results-card" id="results-section">
+        <h2 class="card-title">Results</h2>
+
+        <div id="score-summary" class="score-hero">
+          <div class="score-hero-top">
+            <div class="score-number" id="total-score">—</div>
+            <div class="score-grade" id="grade-short"></div>
+          </div>
+          <p class="score-desc" id="grade-text"></p>
+          <p class="score-meta" id="meta-info"></p>
+        </div>
+
+        <div id="download-row" class="download-row">
+          <button type="button" id="download-excel-btn" class="btn-secondary-pill">Download Excel</button>
+          <button type="button" id="download-pdf-btn" class="btn-secondary-pill">Download PDF</button>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <p>Lecture Material를 업로드하고 평가를 시작하세요.</p>
+        </div>
+
+        <div id="results-area" class="results-scroll"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
